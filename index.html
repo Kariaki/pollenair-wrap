@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pollenair wrapped 2026</title>
+<meta name="claude:search" content="A tap-through year-in-review story for the pollenair team, in the style of Spotify Wrapped or YouTube Recap. Full-screen coloured slides show the 2026 build in big animated numbers: commits, pull requests, top repos, the three mascots from bee to Tobi, the logo, four versions of the learning journey, app screens then and now, lesson blocks, new releases and the plan to sell in 2027. Tap, swipe or use the arrow keys to move through it on a phone or a computer.">
+<meta name="description" content="Our 2026 in numbers, mascots and screens. Tap through the year we built pollenair.">
+<meta name="theme-color" content="#123C2F">
+<meta property="og:title" content="pollenair wrapped 2026">
+<meta property="og:description" content="Our 2026 in numbers, mascots and screens. Tap through the year we built pollenair.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123C2F'/%3E%3Crect x='27' y='9' width='14' height='18' rx='5' transform='rotate(-12 34 18)' fill='%233FA968'/%3E%3Crect x='39' y='22' width='16' height='14' rx='5' transform='rotate(28 47 29)' fill='%23E8A020'/%3E%3Crect x='10' y='29' width='16' height='14' rx='5' transform='rotate(10 18 36)' fill='%23E8A020'/%3E%3Crect x='27' y='40' width='14' height='14' rx='5' transform='rotate(-25 34 47)' fill='%23E8A020'/%3E%3Ccircle cx='32' cy='33' r='3' fill='%23E8A020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--forest:#123C2F;--spring:#3FA968;--teal:#2A7E88;--ochre:#E8A020;--sky:#BFD9E6;--cream:#F5F0E8;--ink:#101a15}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#07140f;color:var(--cream);font:17px/1.45 Geist,system-ui,sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+p,h1,h2{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+
+#stage{position:relative;width:100%;height:100%;max-width:500px;max-height:940px;overflow:hidden;background:var(--forest);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media(min-width:560px) and (min-height:700px){#stage{border-radius:28px;height:calc(100% - 32px);box-shadow:0 40px 120px -20px #000}}
+
+#bars{position:absolute;z-index:6;top:10px;left:12px;right:12px;display:flex;gap:3px}
+#bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.dark-ui #bars i{background:rgba(0,0,0,.2)}.dark-ui #bars i b{background:#101a15}
+#top{position:absolute;z-index:6;top:22px;left:16px;right:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;letter-spacing:-.02em;color:#fff}
+.dark-ui #top{color:#101a15}
+#pause{width:44px;height:44px;border:0;background:none;border-radius:99px;display:grid;place-items:center}
+#pause:focus-visible,.zone:focus-visible,.side:focus-visible,.cta:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+#pause svg{width:18px;height:18px;fill:currentColor}
+.zone{position:absolute;z-index:4;top:70px;bottom:0;border:0;background:none;padding:0}
+#zprev{left:0;width:30%}#znext{right:0;width:70%}
+
+.side{position:fixed;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:99px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px;display:none;z-index:9}
+.side:hover{background:rgba(255,255,255,.22)}
+#sprev{left:calc(50% - 330px)}#snext{right:calc(50% - 330px)}
+@media(min-width:720px){.side{display:block}}
+
+.slide{position:absolute;inset:0;padding:78px 26px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible}
+.forest{background:var(--forest);color:var(--cream)}
+.ochre{background:var(--ochre);color:#1c1403}
+.teal{background:var(--teal);color:#fff}
+.cream{background:var(--cream);color:var(--ink)}
+.spring{background:var(--spring);color:#04210f}
+.sky{background:var(--sky);color:#0b2530}
+.night{background:#0c1512;color:var(--cream)}
+.kick{font-weight:700;font-size:17px;opacity:.85}
+h1,h2,.num{font-family:Unbounded,Geist,sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.98}
+h1{font-size:clamp(40px,13vw,62px)}
+h2{font-size:clamp(28px,8.6vw,40px);line-height:1.04}
+.num{font-size:clamp(64px,23vw,112px);line-height:.9}
+.num.mid{font-size:clamp(52px,17vw,84px)}
+.big{font-size:20px;font-weight:600;line-height:1.3}
+.small{font-size:15px;opacity:.8}
+.hl{background:var(--ink);color:var(--cream);padding:0 .22em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.forest .hl,.night .hl,.teal .hl{background:var(--ochre);color:#1c1403}
+
+.a{opacity:0}
+.slide.on .a{animation:up .7s cubic-bezier(.2,.9,.25,1.1) both;animation-delay:calc(var(--d,0)*110ms + 120ms)}
+@keyframes up{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+.slide.on .pop{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--d,0)*110ms + 120ms)}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-25deg)}to{opacity:1;transform:none}}
+
+.petal{position:absolute;border-radius:32%;opacity:.16;background:currentColor;pointer-events:none}
+.slide.on .petal{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(18px,-26px) rotate(40deg)}}
+.p1{width:210px;height:210px;right:-70px;top:-40px;transform:rotate(18deg)}
+.p2{width:150px;height:150px;left:-50px;bottom:60px;transform:rotate(-24deg);animation-delay:-3s!important}
+.p3{width:90px;height:90px;right:30px;bottom:-30px;transform:rotate(50deg);animation-delay:-6s!important}
+
+.tobi{width:46%;max-width:210px;align-self:center}
+.slide.on .tobi img,.slide.on .bob{animation:float 3.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+.tap{font-weight:700;display:flex;align-items:center;gap:8px}
+.tap::after{content:"→";display:inline-block}
+.keys{display:none}
+@media(hover:hover) and (min-width:720px){.keys{display:inline}}
+.credit{font-size:13px;opacity:.65}
+.slide.on .tap::after{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+
+.li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:16px;align-items:center}
+.li img{width:100%;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);rotate:-3deg}
+.li ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.li li{background:rgba(255,255,255,.55);border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px;line-height:1.25}
+.li b{display:block;font-family:Unbounded,Geist,sans-serif;font-weight:900;font-size:24px;letter-spacing:-.04em}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:min(34vh,260px)}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:5px;font-size:13px;font-weight:600}
+.months i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:rgba(255,255,255,.35);transform-origin:bottom;transform:scaleY(0)}
+.months .hot i{background:var(--ochre)}
+.slide.on .months i{animation:grow .9s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--k)*70ms + 400ms)}
+@keyframes grow{to{transform:none}}
+
+.rank{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.rank li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 16px 12px 8px}
+.cream .rank li,.ochre .rank li,.spring .rank li{background:rgba(0,0,0,.08)}
+.rank .n{font-family:Unbounded,sans-serif;font-weight:900;font-size:26px;text-align:center}
+.rank b{display:block;font-size:18px;line-height:1.15}
+.rank small{font-size:14px;opacity:.75}
+.rank em{font-style:normal;font-family:Unbounded,sans-serif;font-weight:800;font-size:17px}
+.rank li:first-child{background:var(--ochre);color:#1c1403}
+.ochre .rank li:first-child,.cream .rank li:first-child{background:var(--forest);color:var(--cream)}
+
+.duo{position:relative;height:min(50vh,430px);margin:6px 0}
+.ph{position:absolute;height:100%;aspect-ratio:9/19.3;border-radius:22px;overflow:hidden;border:4px solid #101a15;background:#101a15;box-shadow:0 22px 40px -18px rgba(0,0,0,.55)}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.duo .then{left:2%;top:6%;height:84%;transform:rotate(-7deg);filter:saturate(.75)}
+.duo .now{right:4%;top:0;transform:rotate(4deg)}
+.duo .card{position:absolute;left:0;top:14%;width:62%;border-radius:14px;overflow:hidden;transform:rotate(-6deg);box-shadow:0 22px 40px -18px rgba(0,0,0,.55)}
+.chip{position:absolute;z-index:2;font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;background:#101a15;color:#F5F0E8}
+.chip.new{background:var(--spring);color:#04210f}
+.then+.chip{left:0;bottom:2%}.duo .chip.new{right:0;bottom:-2%}
+
+/* three mascots */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin:10px -8px}
+.trio figure{margin:0;text-align:center}
+.trio .art{aspect-ratio:1;display:grid;place-items:center}
+.trio .art>*{width:100%}
+.trio .petalimg{width:74%}
+.trio figcaption{font-weight:700;font-size:15px;margin-top:6px;line-height:1.2}
+.trio figcaption small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.trio .keeper .art{transform:scale(1.12)}
+.logos{display:grid;gap:14px}
+.logos img{border-radius:18px;width:100%}
+.logos .win{background:#fff;padding:10px 6px}
+
+/* journey versions */
+.jwrap{position:relative;height:min(48vh,410px);display:flex;justify-content:center}
+.jwrap .ph{position:relative;transform:rotate(-2deg)}
+.jv{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.jv.show{opacity:1}
+.jtabs{display:flex;gap:6px;justify-content:center;position:relative;z-index:5}
+.jtabs button{border:0;min-height:44px;font-weight:700;font-size:15px;padding:0 16px;color:inherit;border-radius:99px;background:rgba(0,0,0,.1);transition:background .3s,color .3s}
+.jtabs button.show{background:var(--ink);color:var(--cream)}
+#jcap{min-height:2.6em;text-align:center}
+.ring{transform-box:fill-box;transform-origin:center}
+.slide.on .ring{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.marq{margin-inline:-26px;overflow:hidden}
+.marq div{display:flex;gap:12px;width:max-content;padding-left:12px}
+.slide.on .marq div{animation:slide 38s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marq img{height:min(40vh,340px);width:auto;max-width:none;border-radius:18px;border:3px solid #101a15}
+
+.shots{display:grid;gap:10px}
+.shots img{border-radius:14px;width:100%}
+.wide{border-radius:16px;box-shadow:0 22px 40px -18px rgba(0,0,0,.55)}
+.cta{position:relative;z-index:5;align-self:flex-start;border:0;border-radius:99px;padding:15px 26px;font-weight:700;font-size:17px;background:var(--ochre);color:#1c1403;box-shadow:0 5px 0 #a26a05}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #a26a05}
+
+@media(max-height:680px){.slide{gap:12px;padding-top:70px}.num{font-size:clamp(54px,19vw,84px)}.big{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.a,.slide.on .a,.slide.on .pop{animation:none;opacity:1}.slide.on .petal,.slide.on .tobi img,.slide.on .bob,.slide.on .tap::after,.slide.on .marq div,.slide.on .ring{animation:none}.months i,.slide.on .months i{animation:none;transform:none}}
+</style>
+</head>
+<body>
+<button class="side" id="sprev" type="button" aria-label="Previous slide">‹</button>
+<button class="side" id="snext" type="button" aria-label="Next slide">›</button>
+
+<noscript><p style="padding:24px">This story needs JavaScript turned on.</p></noscript>
+<main id="stage">
+ <div id="bars"></div>
+ <div id="top"><span>pollenair wrapped</span><button id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 20 20"><path id="picon" d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button></div>
+ <button class="zone" id="zprev" type="button" aria-label="Previous slide"></button>
+ <button class="zone" id="znext" type="button" aria-label="Next slide"></button>
+
+ <section class="slide forest">
+  <i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i>
+  <div class="tobi pop"><img src="img/mascot-new.webp" alt="Tobi, the pollenair mascot"></div>
+  <p class="kick a" style="--d:2">Our 2026</p>
+  <h1 class="a" style="--d:3">pollenair <span class="hl">wrapped</span></h1>
+  <p class="big a" style="--d:5">One year. One product. Let's see what we built.</p>
+  <p class="tap a" style="--d:8">Tap to start<span class="keys">, or use the arrow keys</span></p>
+ </section>
+
+ <section class="slide ochre">
+  <i class="petal p1"></i><i class="petal p2"></i>
+  <p class="kick a">This year we showed up</p>
+  <p class="num a" style="--d:1" data-count="2143">2,143</p>
+  <h2 class="a" style="--d:2">times.</h2>
+  <p class="big a" style="--d:4">That's 2,143 commits across 6 repos. About <span class="hl">6 a day</span>, every single day of the year.</p>
+ </section>
+
+ <section class="slide sky">
+  <i class="petal p1"></i><i class="petal p3"></i>
+  <p class="kick a">We showed up on LinkedIn too</p>
+  <p class="num mid a" style="--d:1"><span data-count="14000">14,000</span>+</p>
+  <h2 class="a" style="--d:2">impressions.</h2>
+  <div class="li">
+   <img class="a" style="--d:4" src="img/linkedin-top.webp" alt="Our most seen LinkedIn post of 2026, about what Twitter says about LinkedIn">
+   <ul>
+    <li class="a" style="--d:5"><b>70+</b>posts this year</li>
+    <li class="a" style="--d:6"><b>12,676</b>impressions on our top post</li>
+    <li class="a" style="--d:7"><b>31</b>comments on it, and 30 reactions</li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="slide teal">
+  <i class="petal p3"></i>
+  <p class="kick a">And we did not slow down</p>
+  <h2 class="a" style="--d:1">September was our <span class="hl">peak</span></h2>
+  <div class="months a" style="--d:2" id="months" aria-label="Commits per month"></div>
+  <p class="big a" style="--d:6">455 commits in one month. That's when the web app caught up with the phone.</p>
+ </section>
+
+ <section class="slide cream">
+  <i class="petal p1" style="color:var(--spring)"></i><i class="petal p2" style="color:var(--ochre)"></i>
+  <p class="kick a">Our building personality</p>
+  <h1 class="a" style="--d:1">The second-half <span class="hl">sprinter</span></h1>
+  <p class="num mid a" style="--d:3"><span data-count="86">86</span>%</p>
+  <p class="big a" style="--d:4">of the year's commits landed after 1 July. Six months laying the base, then all in.</p>
+ </section>
+
+ <section class="slide forest">
+  <i class="petal p2"></i>
+  <p class="kick a">Where the work went</p>
+  <h2 class="a" style="--d:1">Our top repos</h2>
+  <ol class="rank">
+   <li class="a" style="--d:2"><span class="n">1</span><span><b>Web</b><small>site, web app, school portal, admin</small></span><em>781</em></li>
+   <li class="a" style="--d:3"><span class="n">2</span><span><b>Server</b><small>courses, database, functions</small></span><em>759</em></li>
+   <li class="a" style="--d:4"><span class="n">3</span><span><b>Phone app</b><small>Android and iOS</small></span><em>496</em></li>
+   <li class="a" style="--d:5"><span class="n">4</span><span><b>Physics Lab</b><small>new in December</small></span><em>56</em></li>
+   <li class="a" style="--d:6"><span class="n">5</span><span><b>Atom Lab</b><small>new in December</small></span><em>36</em></li>
+  </ol>
+ </section>
+
+ <section class="slide spring">
+  <i class="petal p1"></i><i class="petal p3"></i>
+  <p class="kick a">Pull requests opened: 150</p>
+  <p class="num a" style="--d:1"><span data-count="140">140</span></p>
+  <h2 class="a" style="--d:2">made it in.</h2>
+  <p class="big a" style="--d:4">That's <span class="hl">93% merged</span>. Our wildest day was 13 December: 20 pull requests in one day.</p>
+ </section>
+
+ <section class="slide forest">
+  <i class="petal p1"></i>
+  <p class="kick a">Three mascots auditioned</p>
+  <h2 class="a" style="--d:1">One <span class="hl">stayed</span></h2>
+  <div class="trio">
+   <figure class="a" style="--d:3"><div class="art"><svg class="bob" viewBox="20 0 360 360" role="img" aria-label="PollenBee: a yellow striped bee with blue wings, cheering">
+     <defs><radialGradient id="bg" cx=".35" cy=".3" r=".65"><stop offset="0" stop-color="#FFF4B5"/><stop offset=".3" stop-color="#FFD54F"/><stop offset=".85" stop-color="#FACC15"/><stop offset="1" stop-color="#D97706"/></radialGradient><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#E0F2FE"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient><clipPath id="bc"><ellipse cx="200" cy="210" rx="95" ry="115"/></clipPath><clipPath id="mc"><path d="M160 195Q200 195 240 195C240 250 160 250 160 195Z"/></clipPath></defs>
+     <ellipse cx="110" cy="140" rx="42" ry="80" transform="rotate(-30 110 140)" fill="url(#wg)" stroke="#fff" stroke-width="4"/><ellipse cx="290" cy="140" rx="42" ry="80" transform="rotate(30 290 140)" fill="url(#wg)" stroke="#fff" stroke-width="4"/>
+     <g fill="none" stroke="#1E293B" stroke-width="7" stroke-linecap="round"><path d="M165 125Q135 40 150 20"/><path d="M235 125Q265 40 250 20"/></g>
+     <g fill="#FFD54F" stroke="#1E293B" stroke-width="4"><circle cx="150" cy="20" r="11"/><circle cx="250" cy="20" r="11"/></g>
+     <path d="M185 310L200 345 215 310Z" fill="#1E293B"/>
+     <ellipse cx="200" cy="210" rx="95" ry="115" fill="url(#bg)"/>
+     <g clip-path="url(#bc)" fill="#1E293B"><path d="M90 220Q200 255 310 220L310 250Q200 285 90 250Z"/><path d="M90 285Q200 320 310 285L310 315Q200 350 90 315Z"/></g>
+     <ellipse cx="200" cy="210" rx="95" ry="115" fill="none" stroke="#1E293B" stroke-width="6"/>
+     <g fill="#F87171" opacity=".6"><ellipse cx="135" cy="180" rx="18" ry="10"/><ellipse cx="265" cy="180" rx="18" ry="10"/></g>
+     <g fill="#1E293B"><circle cx="160" cy="155" r="20"/><circle cx="240" cy="155" r="20"/></g>
+     <g fill="#fff"><circle cx="168" cy="162" r="4"/><circle cx="248" cy="162" r="4"/><circle cx="154" cy="149" r="3"/><circle cx="234" cy="149" r="3"/></g>
+     <g fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"><path d="M140 120Q160 100 180 115"/><path d="M260 120Q240 100 220 115"/></g>
+     <path d="M160 195Q200 195 240 195C240 250 160 250 160 195Z" fill="#1E293B" stroke="#1E293B" stroke-width="6" stroke-linejoin="round"/>
+     <g clip-path="url(#mc)"><ellipse cx="200" cy="235" rx="30" ry="20" fill="#FF6B6B"/><path d="M150 195L250 195 250 205C220 210 180 210 150 205Z" fill="#fff"/></g>
+     <g fill="none" stroke="#1E293B" stroke-width="8" stroke-linecap="round"><path d="M110 220Q80 180 90 150"/><path d="M290 220Q320 180 310 150"/></g>
+     <g fill="#FFD54F" stroke="#1E293B" stroke-width="5"><circle cx="90" cy="150" r="12"/><circle cx="310" cy="150" r="12"/></g>
+    </svg></div><figcaption>PollenBee<small>March</small></figcaption></figure>
+   <figure class="a" style="--d:6"><div class="art"><div class="petalimg"><img src="img/mascot-old.webp" alt="The petal: a gold diamond with one eye"></div></div><figcaption>The petal<small>April</small></figcaption></figure>
+   <figure class="keeper pop" style="--d:9"><div class="art"><img src="img/mascot-new.webp" alt="Tobi: teal, with wings and antennae"></div><figcaption>Tobi<small>since 1 August</small></figcaption></figure>
+  </div>
+  <p class="big a" style="--d:11">A cheering bee, then a gold petal, then <span class="hl">Tobi</span>: teal, winged and in every lesson.</p>
+ </section>
+
+ <section class="slide night">
+  <p class="kick a">Six logos auditioned too</p>
+  <h2 class="a" style="--d:1">One got the <span class="hl">part</span></h2>
+  <div class="logos">
+   <img class="a" style="--d:3" src="img/logo-old.webp" alt="Six early logo options from April">
+   <img class="win pop" style="--d:7" src="img/logo-new.webp" alt="The final pollenair logo: a leaf and three ochre petals">
+  </div>
+ </section>
+
+ <section class="slide sky" data-t="12000" id="jslide">
+  <p class="kick a">Most restyled screen</p>
+  <h2 class="a" style="--d:1">The learning journey: <span class="hl">4 looks</span></h2>
+  <div class="jwrap a" style="--d:2"><div class="ph" id="jph"></div></div>
+  <div class="jtabs a" style="--d:3" id="jtabs"><button type="button">Feb</button><button type="button">Apr</button><button type="button">Jul</button><button type="button">Oct</button></div>
+  <p class="big a" style="--d:4" id="jcap">Green buttons on a white page.</p>
+ </section>
+
+ <section class="slide cream">
+  <p class="kick a">Then and now</p>
+  <h2 class="a" style="--d:1">Picking a course</h2>
+  <div class="duo">
+   <div class="ph then a" style="--d:2"><img src="img/old-course_selection.webp" alt="April design: a plain list of courses"></div><span class="chip a" style="--d:2">April design</span>
+   <div class="ph now pop" style="--d:5"><img src="img/now-02c-course.webp" alt="The app now: Tobi asks where to start"></div><span class="chip new a" style="--d:6">Now</span>
+  </div>
+  <p class="big a" style="--d:7">From a plain list to Tobi asking where you'd like to start.</p>
+ </section>
+
+ <section class="slide sky">
+  <p class="kick a">Then and now</p>
+  <h2 class="a" style="--d:1">Finishing a lesson</h2>
+  <div class="duo">
+   <div class="ph then a" style="--d:2"><img src="img/old-lesson_complete_v5.webp" alt="April design: lesson complete with an ochre button"></div><span class="chip a" style="--d:2">April design</span>
+   <div class="ph now pop" style="--d:5"><img src="img/now-15a-complete.webp" alt="The app now: Tobi on a podium and XP earned"></div><span class="chip new a" style="--d:6">Now</span>
+  </div>
+  <p class="big a" style="--d:7">Now it's a real moment: Tobi on the podium and +50 XP.</p>
+ </section>
+
+ <section class="slide cream">
+  <p class="kick a">Then and now</p>
+  <h2 class="a" style="--d:1">A teaching page</h2>
+  <div class="duo">
+   <div class="card a" style="--d:2"><img src="img/old-info-render.webp" alt="June: a teaching card made of dashed boxes"></div><span class="chip a" style="--d:2;left:0;bottom:2%">June</span>
+   <div class="ph now pop" style="--d:5"><img src="img/now-13a-info-p1.webp" alt="The app now: a page with real code and side-by-side visuals"></div><span class="chip new a" style="--d:6">Now</span>
+  </div>
+  <p class="big a" style="--d:7">Dashed boxes became real code, visuals and Tobi's notes.</p>
+ </section>
+
+ <section class="slide teal">
+  <p class="kick a">Ways to learn by doing</p>
+  <p class="num mid a" style="--d:1">14 → <span data-count="86" data-from="14">86</span></p>
+  <p class="big a" style="--d:2">lesson block types in the app. Real Python, real SQL, charts you build, writing an AI marks.</p>
+  <div class="marq a" style="--d:4"><div id="marq"></div></div>
+ </section>
+
+ <section class="slide ochre">
+  <i class="petal p2"></i>
+  <p class="kick a">New releases</p>
+  <h2 class="a" style="--d:1">We dropped a lot this year</h2>
+  <ol class="rank">
+   <li class="a" style="--d:2"><span class="n">♪</span><span><b>Premium</b><small>Android and iOS subscriptions</small></span><em>Jul</em></li>
+   <li class="a" style="--d:3"><span class="n">♪</span><span><b>Drills</b><small>a clock, a score, a leaderboard</small></span><em>Jul</em></li>
+   <li class="a" style="--d:4"><span class="n">♪</span><span><b>The web app</b><small>every block, in the browser</small></span><em>Sep</em></li>
+   <li class="a" style="--d:5"><span class="n">♪</span><span><b>School portal</b><small>seats, billing, student progress</small></span><em>Oct</em></li>
+   <li class="a" style="--d:6"><span class="n">♪</span><span><b>The admin</b><small>insights, course QA, team roles</small></span><em>Dec</em></li>
+  </ol>
+  <p class="small a" style="--d:8">Plus 20 courses, a security pass and Footprint analytics.</p>
+ </section>
+
+ <section class="slide night">
+  <p class="kick a">Surprise December drop</p>
+  <h2 class="a" style="--d:1">Two <span class="hl">science labs</span></h2>
+  <div class="shots">
+   <img class="a" style="--d:3" src="img/lab-rainbow.webp" alt="Physics Lab: a double rainbow you can control">
+   <img class="a" style="--d:5" src="img/lab-atoms.webp" alt="Atom Lab: electron clouds of eight atoms">
+  </div>
+  <p class="big a" style="--d:7">Physics Lab and Atom Lab. A five-minute demo for any science teacher, and our way into schools.</p>
+ </section>
+
+ <section class="slide spring">
+  <i class="petal p1"></i>
+  <p class="kick a">Even the website grew up</p>
+  <h2 class="a" style="--d:1">From stock photos to a <span class="hl">live</span> lesson</h2>
+  <img class="wide pop" style="--d:3" src="img/site-now.webp" alt="The pollenair website today, with a real lesson on the hero and Tobi beside it">
+  <p class="big a" style="--d:5">Your personal tutor for tech and digital skills.</p>
+ </section>
+
+ <section class="slide ochre">
+  <i class="petal p1"></i><i class="petal p3"></i>
+  <p class="kick a">Up next</p>
+  <h1 class="a" style="--d:1">2027: we <span class="hl">sell</span> it</h1>
+  <ol class="rank">
+   <li class="a" style="--d:3"><span class="n">1</span><span><b>Schools</b><small>outreach starts late January, lab demo first</small></span><em></em></li>
+   <li class="a" style="--d:4"><span class="n">2</span><span><b>Learners</b><small>founder-led content, Tobi up front</small></span><em></em></li>
+   <li class="a" style="--d:5"><span class="n">3</span><span><b>Finish lines</b><small>7 open PRs and production rollouts</small></span><em></em></li>
+  </ol>
+  <p class="small a" style="--d:7">Founding schools get half price in their first term.</p>
+ </section>
+
+ <section class="slide forest">
+  <i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i>
+  <div class="tobi pop"><img src="img/mascot-new.webp" alt="Tobi"></div>
+  <h1 class="a" style="--d:2">Built in 2026.</h1>
+  <h1 class="a" style="--d:4"><span class="hl">Sold in 2027.</span></h1>
+  <p class="big a" style="--d:6">Thank you for a big year. Let's go and get our first schools.</p>
+  <button class="cta a" style="--d:8" id="replay" type="button">Play it again</button>
+  <p class="credit a" style="--d:9">Figures from GitHub and our git history, 1 January to 20 December 2026.</p>
+ </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const M=[["J",32],["F",18],["M",44],["A",37],["M",123],["J",54],["J",317],["A",164],["S",455],["O",385],["N",263],["D",251]];
+const hot=[317,455,385];
+$("months").innerHTML=M.map(([m,n],k)=>`<div class="${hot.includes(n)?"hot":""}"><span>${n}</span><i style="height:${n/455*78}%;--k:${k}"></i><span>${m}</span></div>`).join("");
+const B=[["blk-python-fill","Python you run on the phone"],["blk-sql-trace","Tracing an SQL query"],["blk-table-to-chart","Dragging bars to build a chart"],["blk-kanban","Sorting cards"],["blk-chart-builder","Building a chart from columns"],["blk-text-compose","Writing a caption an AI marks"],["blk-pivot","Building a pivot table"],["blk-timeline-info","A timeline visual"],["blk-match","Matching questions to formulas"],["now-19b-streak-lit","The streak screen"]];
+$("marq").innerHTML=[...B,...B].map(([f,t],k)=>`<img src="img/${f}.webp" alt="${k<B.length?t:""}">`).join("");
+
+// The learning journey, redrawn from the app's code at each version.
+const X=[150,205,150,95,150],Y=[150,255,360,465,570],ST=["done","done","now","lock","lock"];
+const check=(x,y,c,s=1)=>`<path d="M${x-10*s} ${y}l${7*s} ${7*s} ${13*s}-${14*s}" fill="none" stroke="${c}" stroke-width="${5*s}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const lock=(x,y,c)=>`<rect x="${x-8}" y="${y-3}" width="16" height="13" rx="3" fill="${c}"/><path d="M${x-5} ${y-3}v-4a5 5 0 0110 0v4" fill="none" stroke="${c}" stroke-width="3"/>`;
+const mark=(x,y,c)=>`<g fill="${c}"><rect x="${x-9}" y="${y-12}" width="9" height="11" rx="3" transform="rotate(-12 ${x-5} ${y-7})" opacity=".75"/><rect x="${x+2}" y="${y-7}" width="10" height="9" rx="3" transform="rotate(28 ${x+7} ${y-3})" opacity=".55"/><rect x="${x-13}" y="${y}" width="10" height="9" rx="3" transform="rotate(10 ${x-8} ${y+4})" opacity=".75"/><rect x="${x-1}" y="${y+4}" width="9" height="9" rx="3" transform="rotate(-25 ${x+3} ${y+8})" opacity=".75"/></g>`;
+const path=(dash,col,w)=>X.slice(1).map((x,i)=>`<path d="M${X[i]} ${Y[i]}C${X[i]} ${Y[i]+74} ${x} ${Y[i+1]-74} ${x} ${Y[i+1]}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}" stroke-linecap="round"/>`).join("");
+const pill=(bg,fg,t)=>`<rect x="110" y="40" width="80" height="30" rx="15" fill="${bg}"/><text x="150" y="60" text-anchor="middle" font-family="Geist,sans-serif" font-weight="700" font-size="13" fill="${fg}">${t}</text>`;
+const J=[
+ // February: Duolingo-style green buttons on white
+ `<rect width="300" height="640" fill="#fff"/>${pill("#111827","#fff","UNIT 1")}`+X.map((x,i)=>{const y=Y[i],s=ST[i],r=s=="now"?38:32,f=s=="lock"?"#E5E7EB":"#16A34A",d=s=="lock"?"#D1D5DB":"#12843C";
+  return (s=="now"?`<circle class="ring" cx="${x}" cy="${y+3}" r="52" fill="none" stroke="#16A34A" stroke-width="5" stroke-dasharray="14 10"/>`:"")+`<circle cx="${x}" cy="${y+6}" r="${r}" fill="${d}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s=="now"?'stroke="#fff" stroke-width="3"':""}/>`+(s=="lock"?lock(x,y,"#9CA3AF"):s=="now"?`<path d="M${x-8} ${y-12}v24l20-12z" fill="#fff"/>`:check(x,y,"#fff"))}).join(""),
+ // April: honey circles, ink outlines, hard shadows, dashed paths
+ `<rect width="300" height="640" fill="#F5F0E8"/>${pill("#002A12","#F5F0E8","UNIT 1")}${path("9 7","rgba(15,14,12,.32)",4.5)}`+X.map((x,i)=>{const y=Y[i],s=ST[i];
+  if(s=="lock")return `<circle cx="${x+3}" cy="${y+3}" r="30" fill="rgba(0,42,18,.15)"/><circle cx="${x}" cy="${y}" r="30" fill="#E0DAD0" stroke="rgba(0,42,18,.22)" stroke-width="1.5" stroke-dasharray="5 4"/>${lock(x,y,"rgba(0,42,18,.4)")}`;
+  const r=s=="now"?36:32;return (s=="now"?`<circle cx="${x}" cy="${y}" r="50" fill="none" stroke="#E8A020" stroke-width="3" opacity=".5"/><circle cx="${x}" cy="${y}" r="60" fill="none" stroke="#E8A020" stroke-width="2" opacity=".25"/>`:"")+`<circle cx="${x+4}" cy="${y+4}" r="${r}" fill="#0F0E0C"/><circle cx="${x}" cy="${y}" r="${r}" fill="${s=="now"?"#E8A020":"#2E8654"}" stroke="#0F0E0C" stroke-width="2"/>`+(s=="now"?mark(x,y,"#002A12"):check(x,y,"#F5F0E8"))}).join(""),
+ // July: 3D pedestals, still joined by dashed paths
+ `<rect width="300" height="640" fill="#F5F0E8"/>${pill("#002A12","#F5F0E8","UNIT 1")}${path("9 7","rgba(0,42,18,.25)",4.5)}`+X.map((x,i)=>{const y=Y[i],s=ST[i],c=s=="done"?["#0F3D24","#1F5E3B","#4EA875","#2E8654"]:s=="now"?["#A66A08","#C9840B","#F4C766","#FFF6DC"]:["#B6B4A2","#CFCDBB","#E4E2D2","#D8D6C4"];
+  return (s=="now"?`<ellipse cx="${x}" cy="${y}" rx="66" ry="38" fill="none" stroke="#E8A020" stroke-width="3" opacity=".45"/>`:"")+`<ellipse cx="${x}" cy="${y+22}" rx="48" ry="12" fill="rgba(0,42,18,.16)"/><ellipse cx="${x}" cy="${y+13}" rx="50" ry="29" fill="${c[0]}"/><ellipse cx="${x}" cy="${y}" rx="50" ry="29" fill="${c[1]}"/><ellipse cx="${x}" cy="${y}" rx="42" ry="23.5" fill="${c[2]}"/><ellipse cx="${x}" cy="${y}" rx="34" ry="19" fill="${c[3]}"/>`+(s=="lock"?lock(x,y-2,"#8F9382"):s=="now"?`<g transform="translate(0 ${y*.4}) scale(1 .6)">${mark(x,y,"#002A12")}</g>`:`<g transform="translate(0 ${y*.35}) scale(1 .65)">${check(x,y,"#FFFDF4")}</g>`)}).join("")
+];
+const caps=["February: green buttons on a white page.","April: honey circles, ink outlines and dashed paths.","July: lessons became 3D pedestals.","October: no lines. Every lesson carries its own little object."];
+$("jph").innerHTML=J.map(s=>`<svg class="jv" viewBox="0 0 300 640" preserveAspectRatio="xMidYMin slice" role="img" aria-label="The learning journey screen">${s}</svg>`).join("")+`<img class="jv" src="img/now-11a-journey.webp" alt="The learning journey today">`;
+const jv=[...$("jph").children],jt=[...$("jtabs").children];
+let jn=0,jtimer=0;
+const jshow=n=>{jn=n;jv.forEach((e,k)=>e.classList.toggle("show",k===n));jt.forEach((e,k)=>e.classList.toggle("show",k===n));$("jcap").textContent=caps[n]};
+jshow(0);
+
+document.querySelectorAll("img").forEach(i=>{i.decoding="async";new Image().src=i.src});
+const stage=$("stage"),slides=[...document.querySelectorAll(".slide")],bars=$("bars");
+bars.innerHTML=slides.map(()=>"<i><b></b></i>").join("");
+const fills=[...bars.querySelectorAll("b")];
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let cur=0,t0=0,elapsed=0,paused=still,dur=8500;
+
+const count=el=>{
+ const to=+el.dataset.count,from=+(el.dataset.from||0),start=performance.now();
+ if(still){el.textContent=to.toLocaleString("en");return}
+ const tick=now=>{const p=Math.min(1,(now-start-350)/1100),e=p<0?0:1-(1-p)**3;el.textContent=Math.round(from+(to-from)*e).toLocaleString("en");if(p<1&&el.closest(".on"))requestAnimationFrame(tick);else el.textContent=to.toLocaleString("en")};
+ requestAnimationFrame(tick);
+};
+const show=n=>{
+ cur=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,k)=>{s.classList.toggle("on",k===cur);s.setAttribute("aria-hidden",k!==cur)});
+ fills.forEach((f,k)=>f.style.width=k<cur?"100%":"0");
+ const s=slides[cur],c=s.classList;
+ stage.classList.toggle("dark-ui",c.contains("ochre")||c.contains("cream")||c.contains("spring")||c.contains("sky"));
+ s.querySelectorAll("[data-count]").forEach(count);
+ dur=+s.dataset.t||8500;elapsed=0;t0=performance.now();
+ clearInterval(jtimer);
+ if(s.id==="jslide"){jshow(0);jtimer=setInterval(()=>{if(!paused)jshow((jn+1)%4)},2600)}
+};
+const loop=now=>{
+ if(!paused){elapsed+=now-t0;const p=Math.min(1,elapsed/dur);fills[cur].style.width=p*100+"%";if(p>=1&&cur<slides.length-1)show(cur+1)}
+ t0=now;requestAnimationFrame(loop);
+};
+const setPause=v=>{paused=v;$("picon").setAttribute("d",v?"M5 2l12 8-12 8z":"M4 2h4v16H4zM12 2h4v16h-4z");$("pause").setAttribute("aria-label",v?"Play":"Pause")};
+const next=()=>show(cur+1),prev=()=>show(cur-1);
+
+$("snext").addEventListener("click",next);$("sprev").addEventListener("click",prev);
+$("pause").addEventListener("click",()=>setPause(!paused));
+$("replay").addEventListener("click",()=>{setPause(still);show(0)});
+jt.forEach((e,k)=>e.addEventListener("click",()=>{clearInterval(jtimer);jshow(k)}));
+
+let down=null,held=false,holdT=0,wasPaused=false;
+const zone=(el,fn)=>{
+ el.addEventListener("pointerdown",e=>{down={x:e.clientX};held=false;wasPaused=paused;holdT=setTimeout(()=>{held=true;paused=true},260)});
+ el.addEventListener("pointerup",e=>{clearTimeout(holdT);if(!down)return;const dx=e.clientX-down.x;if(held){paused=wasPaused}else if(dx<-45)next();else if(dx>45)prev();else fn();down=null});
+ el.addEventListener("pointercancel",()=>{clearTimeout(holdT);if(held)paused=wasPaused;down=null});
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}});
+};
+zone($("znext"),next);zone($("zprev"),prev);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "&&e.target===document.body){e.preventDefault();setPause(!paused)}});
+document.addEventListener("visibilitychange",()=>{t0=performance.now()});
+
+const h=/^#s(\d+)$/.exec(location.hash);
+setPause(still);show(h?h[1]-1:0);requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
